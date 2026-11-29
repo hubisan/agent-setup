@@ -23,11 +23,34 @@ Choose the smallest adequate form:
 
 Start with native capabilities. Before writing a candidate, record representative recurring cases, the observed gap, and why a lighter form does not suffice. A workflow phase, a useful upstream technique, or manual invocation alone is not justification. If recurrence or incremental value is unproven, defer the package or retain the method as an on-demand reference. Reassess existing skills using the same gate; remove unnecessary discovery entries rather than keep them because they already exist.
 
+## Invocation policy
+
+Decide per candidate whether the agent must discover it automatically or the user can invoke it explicitly. Retain useful, infrequently needed skills as manual-only candidates when their reusable value justifies maintenance. Do not expose every installed skill to automatic discovery. A manual-only skill still needs to pass the design and acceptance gates.
+
+| Host | Manual-only configuration |
+| --- | --- |
+| Claude Code | `disable-model-invocation: true` in `SKILL.md` frontmatter. |
+| Codex | `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. Explicit `$skill-name` invocation remains available. |
+
+Use the host-specific metadata without duplicating the skill body. See the [Claude Code context guidance](https://code.claude.com/docs/en/how-claude-code-works) and [Codex skill metadata documentation](https://developers.openai.com/codex/skills/). Claude documents exclusion of manual-only descriptions from the initial context. Do not assume the same context savings for Codex or ChatGPT. Verify actual discovery, explicit invocation, absence of implicit activation and available context costs on each intended host. Mark unsupported or unverified behaviour explicitly.
+
+Record the invocation choice and reason in each candidate's catalogue entry or linked acceptance issue. Prefer a concise human-facing summary for manual-only skills. Keep essential quality gates in shared workflow rules, independent of skill activation. Do not add automatic references that defeat manual-only invocation.
+
 ## Small contract
 
 Describe the user problem, trigger and exclusions, necessary inputs, useful result, and completion boundary. Start with the smallest adequate form identified above.
 
 Keep the description short enough to distinguish the trigger. Keep `SKILL.md` focused; link coding-specific or host-specific detail with explicit read conditions. Avoid duplicating core policy, instructions the agent already follows, or the same method across APS and ACS. Record the source, adopted ideas, changes, and required notices when deriving material.
+
+## Required skill-creator checks
+
+For every new or materially revised APS/ACS skill:
+
+1. Use ChatGPT's `skill-creator` when designing, authoring and validating the package. Follow the relevant host packaging and validation rules.
+2. Review the resulting skill in a fresh Claude session with Claude's `/skill-creator`. Verify that the installed command is available before invoking it. Review triggers, exclusions, instruction clarity, context cost, references, package structure and representative tests. Record the review findings and correct material defects.
+3. Record both checks in the candidate issue or linked evidence: reviewed revision, actual host and skill-creator version when available, invocation, findings, corrections and checks that remain open.
+
+Use the native tools in their respective hosts. If a host or its skill-creator is unavailable, record the blocker and leave that check open. A self-review, a read of the skill-creator instructions, or a static package check alone is not evidence of an actual second-host review. Complete both checks before candidate acceptance or release. These are development checks, not skills to install in every target project. Retain independent review, live activation/behaviour tests, cost comparison and explicit owner acceptance below.
 
 ## Acceptance evidence
 
@@ -35,7 +58,7 @@ Keep the description short enough to distinguish the trigger. Keep `SKILL.md` fo
 | --- | --- |
 | Does it warrant a skill? | Recurring usage cases and a concrete gap versus native behaviour or a lighter form. |
 | Is it discoverable? | Package/metadata validation in the intended host. |
-| Is it selected appropriately? | Fresh-context natural prompts, explicit invocation, and prompts where it should not activate. Record host traces when available; otherwise mark selection uncertain. |
+| Is it selected appropriately? | Test explicit invocation and fresh-context natural prompts against the chosen invocation policy. Record host traces when available; otherwise mark selection uncertain. |
 | Does it behave correctly? | A small set of realistic success, boundary, and failure scenarios with observable results. |
 | Does it add value? | Compare equivalent tasks with the lean workflow alone and with the candidate. Record quality, required-step adherence, scope drift, premature or late completion, user interventions, and rework. |
 | What does it cost? | Record available context/token/credit and elapsed-time observations, including delegates and retries; label unavailable data. |
@@ -48,5 +71,7 @@ States are candidate, prototype, pilot, and accepted. A merged source PR, a vali
 ## Context cost to account for
 
 Where a host exposes skill names and descriptions for discovery, even an unused installed skill can add metadata context. Invoking it loads instructions; references and tool outputs add more when read. Independent agent sessions also consume their own brief and relevant context. Exact loading, caching, and billing depend on the host and must be measured or marked unknown.
+
+For a skill catalogue or context-cost review in Claude Code, use [`/skill-doctor`](https://code.claude.com/docs/en/skills#find-unused-skills) when available (v2.1.252 or later). Record the host version, reported usage and context costs, and the observation scope. Prioritise high-cost unused skills for review. Consider narrower triggers, manual-only invocation or removal. Do not remove a skill solely because one report shows no invocation. Treat unavailable or incomplete reports as limitations. This is an on-demand diagnostic, not a check for every task.
 
 Consequently, selective installation, specific triggers, conditional references, short outputs, and sufficient downstream artifacts are part of the design. Do not strip useful Luna reasoning or necessary review merely to make one prompt smaller. Keep an addition only when its observed contribution justifies its total task cost.
