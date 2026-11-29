@@ -72,4 +72,6 @@ States are candidate, prototype, pilot, and accepted. A merged source PR, a vali
 
 Where a host exposes skill names and descriptions for discovery, even an unused installed skill can add metadata context. Invoking it loads instructions; references and tool outputs add more when read. Independent agent sessions also consume their own brief and relevant context. Exact loading, caching, and billing depend on the host and must be measured or marked unknown.
 
+For a skill catalogue or context-cost review in Claude Code, use [`/skill-doctor`](https://code.claude.com/docs/en/skills#find-unused-skills) when available (v2.1.252 or later). Record the host version, reported usage and context costs, and the observation scope. Prioritise high-cost unused skills for review. Consider narrower triggers, manual-only invocation or removal. Do not remove a skill solely because one report shows no invocation. Treat unavailable or incomplete reports as limitations. This is an on-demand diagnostic, not a check for every task.
+
 Consequently, selective installation, specific triggers, conditional references, short outputs, and sufficient downstream artifacts are part of the design. Do not strip useful Luna reasoning or necessary review merely to make one prompt smaller. Keep an addition only when its observed contribution justifies its total task cost.
