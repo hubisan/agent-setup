@@ -13,7 +13,7 @@ APS supplies reusable project methods for coding and non-coding projects. The ow
 | `aps-solution-design` | Compare possible solutions and their trade-offs, including non-software solutions. |
 | `aps-plan` | Organise concrete next actions and dependencies. |
 | `aps-validate` | Verify outcomes against agreed requirements and evidence. |
-| `aps-improve` | Improve an existing solution or working method based on observations. |
+| `aps-lessons-learned` | Reflect on experience, identify lessons and turn them into targeted improvements to solutions or working methods. |
 | `aps-writing-docs` | Use Simple English for people and Writing for Agents for AI. Keep documents concise and understandable. [#8](https://github.com/hubisan/agent-setup/issues/8) |
 | `aps-project-review` | Assess actual progress, blockers and next actions. [#11](https://github.com/hubisan/agent-setup/issues/11) |
 | `aps-handoff` | Transfer execution state and verify successful takeover. [#9](https://github.com/hubisan/agent-setup/issues/9) |
